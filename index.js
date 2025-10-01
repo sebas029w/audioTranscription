@@ -1,6 +1,7 @@
 const fs = require(`fs`);  ///importacion de modulos///
 const path =require(`path`);
 const speech = require('@google-cloud/speech');  
+const { config } = require('process');
 
 const client = new speech.SpeechClient();
 
@@ -32,7 +33,21 @@ async function trasncribeAudio(audioFilePath, languageCode = `es-ES`) {
             encoding = `MP3`;
                 break;
         }
-
+        const request ={
+            audio: {
+                content: base64,
+            },
+        config: {
+            encoding: encoding,
+            sampleRateHerzt:1600,
+            languageCode:languageCode,
+            mondel: "latest_long",
+            enableAutomaticPunctuaction:true,
+            enableWordTimeOffsets:false,
+            maxAlternatives: 1,
+        },
+        };
+        console.log(`Transcribiendo en el servidor`)
     }catch{
 
     }
