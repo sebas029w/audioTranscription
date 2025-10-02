@@ -2,6 +2,7 @@ const fs = require(`fs`);  ///importacion de modulos///
 const path =require(`path`);
 const speech = require('@google-cloud/speech');  
 const { config } = require('process');
+const { error } = require('console');
 
 const client = new speech.SpeechClient();
 
@@ -48,6 +49,21 @@ async function trasncribeAudio(audioFilePath, languageCode = `es-ES`) {
         },
         };
         console.log(`Transcribiendo en el servidor`)
+        const [response] = await client.recognize(request);///espera la resspuesta y almacena//7
+
+        if (!response.results || response.results.lenght == 0){
+            throw new Error (`El servidor no pudo procesar la solicitud`)
+        }//// error de que la respueste este vacia o no este////
+
+        const transcription = response.results ////traer el transcrip 0 en las alternatives(transcripcion)//
+        .map(result => result.alternatives[0].transcript)
+        .join(`\n`);
+
+        const outputAudioFile = path.join(///guarda la ruta de el nuevo archivo///
+            path.dirname(audioFilePath),
+            `${path.basename(audioFilePath, path.extname(audioFilePath))}_transcription.txt`
+        );
+
     }catch{
 
     }
