@@ -63,8 +63,27 @@ async function trasncribeAudio(audioFilePath, languageCode = `es-ES`) {
             path.dirname(audioFilePath),
             `${path.basename(audioFilePath, path.extname(audioFilePath))}_transcription.txt`
         );
+        ////crear el archivo transcription.txt//
+        fs.writeFileSync(outputAudioFile,transcription);
 
-    }catch{
+        console.log(`transcripcion guardada exitosamente en ${outputAudioFile}`);
+        return transcription;
+    }catch(error) {
+        console.error(`error durante la transcripción`,error.message);
+        throw error;
 
     }
 }
+
+////declarar el audio///
+const audioPath = `src/audio.mp3`;
+
+trasncribeAudio (audioPath, `es-ES`)
+.then(transcription => {
+    console.log(`transcripción exitosa`);
+} )
+.catch (error =>{
+    console.error(`fallo la trascripción`);
+});
+
+module.exports = {trasncribeAudio};
